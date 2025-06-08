@@ -30,49 +30,92 @@ export function HowItWorksSection() {
   ];
 
   return (
-    <section id="how-it-works" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl lg:text-5xl font-bold text-charcoal mb-6">How It Works</h2>
-          <p className="text-xl text-warm-gray max-w-3xl mx-auto">
-            A revolutionary approach to sustainable charity using Bitcoin's unique properties
+    <section id="how-it-works" className="section-padding surface">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="text-center mb-20">
+          <div className="mb-4">
+            <span className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-purple-50 text-purple-700 border border-purple-200">
+              Our Process
+            </span>
+          </div>
+          <h2 className="font-bold text-charcoal mb-6">How It Works</h2>
+          <p className="text-xl text-text-light max-w-4xl mx-auto leading-relaxed">
+            A revolutionary approach to sustainable charity using Bitcoin's unique properties for long-term impact
           </p>
         </div>
         
-        <div className="grid md:grid-cols-3 gap-8">
-          {steps.map((step) => (
-            <div key={step.number} className="text-center">
-              <div className="w-20 h-20 bg-bitcoin rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-white text-2xl font-bold">{step.number}</span>
-              </div>
-              <h3 className="text-xl font-semibold text-charcoal mb-4">{step.title}</h3>
-              <p className="text-warm-gray mb-6">{step.description}</p>
-              <div className="mt-6">
-                <img 
-                  src={step.image} 
-                  alt={step.title} 
-                  className="rounded-lg shadow-md mx-auto w-full h-48 object-cover"
-                />
+        <div className="grid lg:grid-cols-3 gap-12">
+          {steps.map((step, index) => (
+            <div key={step.number} className="relative">
+              <div className="bg-white rounded-3xl p-8 shadow-xl card-hover h-full">
+                <div className="relative mb-8">
+                  <div className="w-20 h-20 gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <span className="text-white text-2xl font-bold">{step.number}</span>
+                  </div>
+                  {index < steps.length - 1 && (
+                    <div className="hidden lg:block absolute top-10 left-full w-12 h-0.5 bg-gradient-to-r from-bitcoin to-transparent"></div>
+                  )}
+                </div>
+                
+                <div className="text-center mb-6">
+                  <h3 className="text-2xl font-bold text-charcoal mb-4">{step.title}</h3>
+                  <p className="text-text-light leading-relaxed">{step.description}</p>
+                </div>
+                
+                <div className="rounded-2xl overflow-hidden shadow-lg">
+                  <img 
+                    src={step.image} 
+                    alt={step.title} 
+                    className="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
               </div>
             </div>
           ))}
         </div>
         
-        {/* Process Flow */}
-        <div className="mt-16 text-center">
-          <div className="inline-flex items-center space-x-4 bg-gray-50 p-6 rounded-xl">
-            {processIcons.map((item, index) => (
-              <div key={index} className="flex items-center">
-                <div className={`w-8 h-8 ${item.color} rounded-full flex items-center justify-center`}>
-                  <item.icon className="text-white text-sm" />
+        {/* Enhanced Process Flow */}
+        <div className="mt-20">
+          <div className="bg-white rounded-3xl p-12 shadow-xl">
+            <h3 className="text-2xl font-bold text-charcoal text-center mb-12">The Bitcoin Advantage</h3>
+            
+            <div className="grid md:grid-cols-4 gap-8">
+              {processIcons.map((item, index) => (
+                <div key={index} className="text-center group">
+                  <div className={`w-16 h-16 ${item.color} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                    <item.icon className="text-white text-xl" />
+                  </div>
+                  <div className="space-y-2">
+                    <div className="font-semibold text-charcoal">
+                      {index === 0 && "Donate"}
+                      {index === 1 && "Grow"}
+                      {index === 2 && "Build"}
+                      {index === 3 && "Transform"}
+                    </div>
+                    <p className="text-sm text-warm-gray">
+                      {index === 0 && "Bitcoin donations received"}
+                      {index === 1 && "Treasury generates yield"}
+                      {index === 2 && "Housing projects funded"}
+                      {index === 3 && "Lives permanently changed"}
+                    </p>
+                  </div>
+                  
+                  {index < processIcons.length - 1 && (
+                    <div className="hidden md:block absolute top-8 left-full w-8">
+                      <ArrowRight className="text-warm-gray mx-auto" />
+                    </div>
+                  )}
                 </div>
-                {index < processIcons.length - 1 && (
-                  <ArrowRight className="mx-2 text-warm-gray" />
-                )}
+              ))}
+            </div>
+            
+            <div className="mt-12 text-center">
+              <div className="inline-flex items-center space-x-2 bg-bitcoin/10 px-6 py-3 rounded-full">
+                <span className="w-3 h-3 bg-bitcoin rounded-full animate-pulse"></span>
+                <span className="font-semibold text-bitcoin">Sustainable Impact Through Innovation</span>
               </div>
-            ))}
+            </div>
           </div>
-          <p className="text-warm-gray mt-4">Donate → Grow → Build → Transform Lives</p>
         </div>
       </div>
     </section>
