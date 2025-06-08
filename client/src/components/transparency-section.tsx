@@ -45,7 +45,7 @@ export function TransparencySection() {
                 <span className="text-warm-gray">Last Updated</span>
                 <span className="text-sm text-warm-gray">
                   {treasuryStats?.lastUpdated 
-                    ? new Date(treasuryStats.lastUpdated).toRelativeTimeString() 
+                    ? new Date(treasuryStats.lastUpdated).toLocaleString() 
                     : "2 mins ago"
                   }
                 </span>
