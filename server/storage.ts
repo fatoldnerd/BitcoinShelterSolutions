@@ -13,7 +13,7 @@ import {
   type InsertTreasuryStats
 } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -58,7 +58,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getContacts(): Promise<Contact[]> {
-    return await db.select().from(contacts).orderBy(contacts.createdAt);
+    return await db.select().from(contacts).orderBy(desc(contacts.createdAt));
   }
 
   async createNewsletter(insertNewsletter: InsertNewsletter): Promise<Newsletter> {
@@ -77,7 +77,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getNewsletters(): Promise<Newsletter[]> {
-    return await db.select().from(newsletters).orderBy(newsletters.createdAt);
+    return await db.select().from(newsletters).orderBy(desc(newsletters.createdAt));
   }
 
   async getTreasuryStats(): Promise<TreasuryStats | undefined> {
