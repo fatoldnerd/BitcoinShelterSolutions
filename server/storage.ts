@@ -12,6 +12,8 @@ import {
   type TreasuryStats,
   type InsertTreasuryStats
 } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -28,105 +30,81 @@ export interface IStorage {
   updateTreasuryStats(stats: InsertTreasuryStats): Promise<TreasuryStats>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<number, User>;
-  private contacts: Map<number, Contact>;
-  private newsletters: Map<number, Newsletter>;
-  private treasury: TreasuryStats | undefined;
-  private currentUserId: number;
-  private currentContactId: number;
-  private currentNewsletterId: number;
-
-  constructor() {
-    this.users = new Map();
-    this.contacts = new Map();
-    this.newsletters = new Map();
-    this.currentUserId = 1;
-    this.currentContactId = 1;
-    this.currentNewsletterId = 1;
-    
-    // Initialize with sample treasury stats
-    this.treasury = {
-      id: 1,
-      bitcoinAmount: "₿45.67",
-      usdValue: "$1,234,567",
-      homesFunded: 127,
-      livesChanged: 892,
-      lastUpdated: new Date()
-    };
-  }
-
+export class DatabaseStorage implements IStorage {
   async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.currentUserId++;
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
     return user;
   }
 
   async createContact(insertContact: InsertContact): Promise<Contact> {
-    const id = this.currentContactId++;
-    const contact: Contact = { 
-      ...insertContact, 
-      id, 
-      createdAt: new Date() 
-    };
-    this.contacts.set(id, contact);
+    const [contact] = await db
+      .insert(contacts)
+      .values(insertContact)
+      .returning();
     return contact;
   }
 
   async getContacts(): Promise<Contact[]> {
-    return Array.from(this.contacts.values()).sort(
-      (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
-    );
+    return await db.select().from(contacts).orderBy(contacts.createdAt);
   }
 
   async createNewsletter(insertNewsletter: InsertNewsletter): Promise<Newsletter> {
-    // Check if email already exists
-    const existing = Array.from(this.newsletters.values()).find(
-      n => n.email === insertNewsletter.email
-    );
-    if (existing) {
-      throw new Error("Email already subscribed");
+    try {
+      const [newsletter] = await db
+        .insert(newsletters)
+        .values(insertNewsletter)
+        .returning();
+      return newsletter;
+    } catch (error: any) {
+      if (error.code === '23505') { // Unique constraint violation
+        throw new Error("Email already subscribed");
+      }
+      throw error;
     }
-
-    const id = this.currentNewsletterId++;
-    const newsletter: Newsletter = { 
-      ...insertNewsletter, 
-      id, 
-      createdAt: new Date() 
-    };
-    this.newsletters.set(id, newsletter);
-    return newsletter;
   }
 
   async getNewsletters(): Promise<Newsletter[]> {
-    return Array.from(this.newsletters.values()).sort(
-      (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
-    );
+    return await db.select().from(newsletters).orderBy(newsletters.createdAt);
   }
 
   async getTreasuryStats(): Promise<TreasuryStats | undefined> {
-    return this.treasury;
+    const [stats] = await db.select().from(treasuryStats).limit(1);
+    return stats || undefined;
   }
 
   async updateTreasuryStats(stats: InsertTreasuryStats): Promise<TreasuryStats> {
-    this.treasury = {
-      id: 1,
-      ...stats,
-      lastUpdated: new Date()
-    };
-    return this.treasury;
+    // Try to update existing record first
+    const existing = await this.getTreasuryStats();
+    
+    if (existing) {
+      const [updated] = await db
+        .update(treasuryStats)
+        .set({ ...stats, lastUpdated: new Date() })
+        .where(eq(treasuryStats.id, existing.id))
+        .returning();
+      return updated;
+    } else {
+      // Insert new record if none exists
+      const [created] = await db
+        .insert(treasuryStats)
+        .values({ ...stats, lastUpdated: new Date() })
+        .returning();
+      return created;
+    }
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
