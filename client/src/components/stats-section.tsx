@@ -22,15 +22,15 @@ export function StatsSection() {
   ];
 
   return (
-    <section className="py-16 surface">
+    <section className="py-16 gradient-dark">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {stats.map((stat, index) => (
-            <div key={index} className="text-center bg-white rounded-2xl p-8 shadow-lg card-hover">
-              <div className="text-4xl lg:text-5xl font-bold gradient-text mb-3">
+            <div key={index} className="text-center dark-card rounded-3xl p-10 neon-glow card-hover slick-border">
+              <div className="text-5xl lg:text-6xl font-bold gradient-text mb-4">
                 {stat.value}
               </div>
-              <p className="text-warm-gray font-medium">{stat.label}</p>
+              <p className="text-gray-300 font-medium text-lg">{stat.label}</p>
             </div>
           ))}
         </div>

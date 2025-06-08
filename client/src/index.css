@@ -3,36 +3,37 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 100%);
-  --foreground: hsl(222, 84%, 4%);
-  --muted: hsl(210, 40%, 98%);
-  --muted-foreground: hsl(215, 16%, 47%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(222, 84%, 4%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(222, 84%, 4%);
-  --border: hsl(214, 32%, 91%);
-  --input: hsl(214, 32%, 91%);
+  --background: hsl(0, 0%, 2%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(210, 20%, 8%);
+  --muted-foreground: hsl(215, 20%, 65%);
+  --popover: hsl(0, 0%, 4%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(0, 0%, 4%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(215, 27%, 12%);
+  --input: hsl(215, 27%, 12%);
   --primary: hsl(33, 100%, 52%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(210, 40%, 98%);
-  --secondary-foreground: hsl(222, 47%, 11%);
-  --accent: hsl(210, 40%, 98%);
-  --accent-foreground: hsl(222, 47%, 11%);
+  --secondary: hsl(210, 20%, 8%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(210, 20%, 8%);
+  --accent-foreground: hsl(0, 0%, 98%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(0, 0%, 98%);
   --ring: hsl(33, 100%, 52%);
   --radius: 0.75rem;
   --bitcoin: hsl(33, 100%, 52%);
   --bitcoin-dark: hsl(33, 87%, 45%);
-  --warm-gray: hsl(215, 16%, 47%);
-  --charcoal: hsl(222, 84%, 4%);
-  --soft-white: hsl(0, 0%, 100%);
-  --surface: hsl(210, 40%, 98%);
-  --surface-dark: hsl(215, 28%, 17%);
-  --text-light: hsl(215, 25%, 27%);
-  --gradient-primary: linear-gradient(135deg, hsl(33, 100%, 52%) 0%, hsl(25, 100%, 48%) 100%);
-  --gradient-secondary: linear-gradient(135deg, hsl(210, 40%, 98%) 0%, hsl(220, 26%, 14%) 100%);
+  --warm-gray: hsl(215, 20%, 65%);
+  --charcoal: hsl(0, 0%, 98%);
+  --soft-white: hsl(0, 0%, 2%);
+  --surface: hsl(0, 0%, 3%);
+  --surface-dark: hsl(0, 0%, 1%);
+  --text-light: hsl(215, 20%, 75%);
+  --gradient-primary: linear-gradient(135deg, hsl(33, 100%, 52%) 0%, hsl(45, 100%, 58%) 50%, hsl(33, 100%, 45%) 100%);
+  --gradient-secondary: linear-gradient(135deg, hsl(0, 0%, 8%) 0%, hsl(220, 26%, 14%) 100%);
+  --gradient-dark: linear-gradient(135deg, hsl(0, 0%, 1%) 0%, hsl(210, 15%, 5%) 50%, hsl(0, 0%, 2%) 100%);
 }
 
 .dark {
@@ -110,19 +111,45 @@
 
 .glass-effect {
   backdrop-filter: blur(20px);
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .card-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .card-hover:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 165, 0, 0.15);
 }
 
 .section-padding {
   @apply py-20 lg:py-32;
+}
+
+.gradient-dark {
+  background: var(--gradient-dark);
+}
+
+.neon-glow {
+  box-shadow: 0 0 20px rgba(255, 165, 0, 0.3), 0 0 40px rgba(255, 165, 0, 0.1);
+}
+
+.neon-glow:hover {
+  box-shadow: 0 0 30px rgba(255, 165, 0, 0.5), 0 0 60px rgba(255, 165, 0, 0.2);
+}
+
+.dark-card {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.slick-border {
+  border: 1px solid rgba(255, 165, 0, 0.2);
+}
+
+.slick-border:hover {
+  border: 1px solid rgba(255, 165, 0, 0.4);
 }

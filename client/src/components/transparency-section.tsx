@@ -16,41 +16,41 @@ export function TransparencySection() {
   ];
 
   return (
-    <section id="transparency" className="section-padding bg-white">
+    <section id="transparency" className="section-padding gradient-dark">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-20">
-          <div className="mb-4">
-            <span className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-green-50 text-green-700 border border-green-200">
+          <div className="mb-6">
+            <span className="inline-flex items-center px-6 py-3 rounded-full text-sm font-medium dark-card text-green-400 border slick-border neon-glow">
               Full Transparency
             </span>
           </div>
-          <h2 className="font-bold text-charcoal mb-6">Track Every Satoshi</h2>
-          <p className="text-xl text-text-light max-w-4xl mx-auto leading-relaxed">
+          <h2 className="font-bold text-white mb-6">Track Every Satoshi</h2>
+          <p className="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
             Complete transparency through public blockchain addresses, real-time tracking, and comprehensive monthly reports
           </p>
         </div>
         
-        <div className="grid lg:grid-cols-3 gap-8 mb-16">
-          {/* Treasury Status */}
-          <div className="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-xl card-hover border border-gray-100">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-charcoal">Treasury Status</h3>
-              <div className="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center">
-                <Wallet className="text-white h-6 w-6" />
+        <div className="grid lg:grid-cols-3 gap-10 mb-20">
+          {/* Enhanced Treasury Status */}
+          <div className="dark-card rounded-3xl p-10 card-hover slick-border neon-glow">
+            <div className="flex items-center justify-between mb-8">
+              <h3 className="text-2xl font-bold text-white">Treasury Status</h3>
+              <div className="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center neon-glow">
+                <Wallet className="text-white h-8 w-8" />
               </div>
             </div>
-            <div className="space-y-4">
-              <div className="flex justify-between items-center p-3 bg-white rounded-xl">
-                <span className="text-warm-gray font-medium">Total BTC</span>
-                <span className="font-bold text-lg gradient-text">{treasuryStats?.bitcoinAmount || "₿45.67"}</span>
+            <div className="space-y-6">
+              <div className="flex justify-between items-center p-4 dark-card rounded-2xl slick-border">
+                <span className="text-gray-400 font-medium">Total BTC</span>
+                <span className="font-bold text-2xl gradient-text">{treasuryStats?.bitcoinAmount || "₿45.67"}</span>
               </div>
-              <div className="flex justify-between items-center p-3 bg-white rounded-xl">
-                <span className="text-warm-gray font-medium">USD Value</span>
-                <span className="font-bold text-lg text-charcoal">{treasuryStats?.usdValue || "$1,234,567"}</span>
+              <div className="flex justify-between items-center p-4 dark-card rounded-2xl slick-border">
+                <span className="text-gray-400 font-medium">USD Value</span>
+                <span className="font-bold text-2xl text-white">{treasuryStats?.usdValue || "$1,234,567"}</span>
               </div>
-              <div className="flex justify-between items-center p-3 bg-white rounded-xl">
-                <span className="text-warm-gray font-medium">Last Updated</span>
-                <span className="text-sm text-warm-gray">
+              <div className="flex justify-between items-center p-4 dark-card rounded-2xl slick-border">
+                <span className="text-gray-400 font-medium">Last Updated</span>
+                <span className="text-sm text-gray-400">
                   {treasuryStats?.lastUpdated 
                     ? new Date(treasuryStats.lastUpdated).toLocaleString() 
                     : "2 mins ago"
@@ -58,113 +58,113 @@ export function TransparencySection() {
                 </span>
               </div>
             </div>
-            <Button className="w-full mt-6 gradient-primary text-white font-semibold py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+            <Button className="w-full mt-8 gradient-primary text-white font-semibold py-4 rounded-xl neon-glow hover:scale-105 transition-all duration-300">
               View on Blockchain
             </Button>
           </div>
           
-          {/* Recent Activity */}
-          <div className="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-xl card-hover border border-gray-100">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-charcoal">Recent Activity</h3>
-              <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-                <Activity className="text-green-600 h-6 w-6" />
+          {/* Enhanced Recent Activity */}
+          <div className="dark-card rounded-3xl p-10 card-hover slick-border neon-glow">
+            <div className="flex items-center justify-between mb-8">
+              <h3 className="text-2xl font-bold text-white">Recent Activity</h3>
+              <div className="w-16 h-16 bg-green-500/20 rounded-2xl flex items-center justify-center neon-glow border border-green-500/30">
+                <Activity className="text-green-400 h-8 w-8" />
               </div>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-6">
               {recentActivity.map((activity, index) => (
-                <div key={index} className="flex items-center space-x-4 p-3 bg-white rounded-xl">
-                  <div className={`w-3 h-3 ${activity.color} rounded-full flex-shrink-0`}></div>
+                <div key={index} className="flex items-center space-x-4 p-4 dark-card rounded-2xl slick-border">
+                  <div className={`w-4 h-4 ${activity.color} rounded-full flex-shrink-0 neon-glow`}></div>
                   <div className="flex-1">
-                    <p className="font-medium text-charcoal text-sm">
+                    <p className="font-medium text-white">
                       {activity.amount ? `${activity.amount} received` : activity.description}
                     </p>
-                    <p className="text-xs text-warm-gray">{activity.time}</p>
+                    <p className="text-xs text-gray-400">{activity.time}</p>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="mt-6 text-center">
-              <Button variant="outline" className="text-bitcoin border-bitcoin hover:bg-bitcoin hover:text-white">
+            <div className="mt-8 text-center">
+              <Button variant="outline" className="text-bitcoin border slick-border hover:bg-bitcoin hover:text-black dark-card neon-glow">
                 View All Activity
               </Button>
             </div>
           </div>
           
-          {/* Monthly Report */}
-          <div className="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-xl card-hover border border-gray-100">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-charcoal">Monthly Report</h3>
-              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                <BarChart3 className="text-blue-600 h-6 w-6" />
+          {/* Enhanced Monthly Report */}
+          <div className="dark-card rounded-3xl p-10 card-hover slick-border neon-glow">
+            <div className="flex items-center justify-between mb-8">
+              <h3 className="text-2xl font-bold text-white">Monthly Report</h3>
+              <div className="w-16 h-16 bg-blue-500/20 rounded-2xl flex items-center justify-center neon-glow border border-blue-500/30">
+                <BarChart3 className="text-blue-400 h-8 w-8" />
               </div>
             </div>
-            <div className="text-center mb-6">
-              <div className="rounded-2xl overflow-hidden shadow-lg mb-4">
+            <div className="text-center mb-8">
+              <div className="rounded-2xl overflow-hidden shadow-lg mb-6 slick-border">
                 <img 
                   src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=200" 
                   alt="Monthly financial report" 
                   className="w-full h-32 object-cover"
                 />
               </div>
-              <p className="font-medium text-charcoal mb-1">December 2024 Impact Report</p>
-              <p className="text-sm text-warm-gray">Complete financial transparency</p>
+              <p className="font-bold text-white mb-2 text-lg">December 2024 Impact Report</p>
+              <p className="text-gray-400">Complete financial transparency</p>
             </div>
-            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl">
+            <Button className="w-full bg-blue-500 hover:bg-blue-400 text-white font-semibold py-4 rounded-xl neon-glow hover:scale-105 transition-all duration-300">
               Download PDF
             </Button>
           </div>
         </div>
         
-        {/* Public Addresses */}
-        <div className="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-12 shadow-xl border border-gray-100">
-          <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold text-charcoal mb-4">Public Bitcoin Addresses</h3>
-            <p className="text-text-light">Verify our transparency by checking these addresses on the blockchain</p>
+        {/* Enhanced Public Addresses */}
+        <div className="dark-card rounded-3xl p-16 neon-glow slick-border">
+          <div className="text-center mb-16">
+            <h3 className="text-4xl font-bold text-white mb-6">Public Bitcoin Addresses</h3>
+            <p className="text-gray-300 text-lg">Verify our transparency by checking these addresses on the blockchain</p>
           </div>
           
-          <div className="grid lg:grid-cols-2 gap-8">
-            <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
-              <div className="flex items-center justify-between mb-4">
-                <h4 className="font-bold text-charcoal text-lg">Main Treasury</h4>
-                <div className="w-10 h-10 gradient-primary rounded-lg flex items-center justify-center">
-                  <Wallet className="text-white h-5 w-5" />
+          <div className="grid lg:grid-cols-2 gap-12">
+            <div className="dark-card rounded-3xl p-10 slick-border neon-glow">
+              <div className="flex items-center justify-between mb-8">
+                <h4 className="font-bold text-white text-2xl">Main Treasury</h4>
+                <div className="w-14 h-14 gradient-primary rounded-2xl flex items-center justify-center neon-glow">
+                  <Wallet className="text-white h-7 w-7" />
                 </div>
               </div>
-              <div className="bg-gray-50 rounded-xl p-4 mb-4">
-                <p className="text-xs text-warm-gray mb-2">Bitcoin Address</p>
-                <p className="text-sm text-charcoal break-all font-mono font-medium">
+              <div className="dark-card rounded-2xl p-6 mb-8 slick-border">
+                <p className="text-xs text-gray-400 mb-3">Bitcoin Address</p>
+                <p className="text-sm text-white break-all font-mono font-medium">
                   {BITCOIN_ADDRESSES.main}
                 </p>
               </div>
-              <Button variant="outline" className="w-full border-bitcoin text-bitcoin hover:bg-bitcoin hover:text-white">
+              <Button variant="outline" className="w-full border slick-border text-bitcoin hover:bg-bitcoin hover:text-black dark-card neon-glow font-semibold py-4 rounded-xl">
                 View on Explorer
               </Button>
             </div>
             
-            <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
-              <div className="flex items-center justify-between mb-4">
-                <h4 className="font-bold text-charcoal text-lg">Emergency Fund</h4>
-                <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
-                  <Wallet className="text-red-600 h-5 w-5" />
+            <div className="dark-card rounded-3xl p-10 slick-border neon-glow">
+              <div className="flex items-center justify-between mb-8">
+                <h4 className="font-bold text-white text-2xl">Emergency Fund</h4>
+                <div className="w-14 h-14 bg-red-500/20 rounded-2xl flex items-center justify-center border border-red-500/30 neon-glow">
+                  <Wallet className="text-red-400 h-7 w-7" />
                 </div>
               </div>
-              <div className="bg-gray-50 rounded-xl p-4 mb-4">
-                <p className="text-xs text-warm-gray mb-2">Bitcoin Address</p>
-                <p className="text-sm text-charcoal break-all font-mono font-medium">
+              <div className="dark-card rounded-2xl p-6 mb-8 slick-border">
+                <p className="text-xs text-gray-400 mb-3">Bitcoin Address</p>
+                <p className="text-sm text-white break-all font-mono font-medium">
                   {BITCOIN_ADDRESSES.emergency}
                 </p>
               </div>
-              <Button variant="outline" className="w-full border-red-500 text-red-600 hover:bg-red-500 hover:text-white">
+              <Button variant="outline" className="w-full border border-red-500/50 text-red-400 hover:bg-red-500 hover:text-white dark-card neon-glow font-semibold py-4 rounded-xl">
                 View on Explorer
               </Button>
             </div>
           </div>
           
-          <div className="mt-12 text-center">
-            <div className="inline-flex items-center space-x-2 bg-green-50 px-6 py-3 rounded-full border border-green-200">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-              <span className="font-semibold text-green-700">Live blockchain verification available 24/7</span>
+          <div className="mt-16 text-center">
+            <div className="inline-flex items-center space-x-3 dark-card px-8 py-4 rounded-full slick-border neon-glow">
+              <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse neon-glow"></div>
+              <span className="font-bold text-green-400 text-lg">Live blockchain verification available 24/7</span>
             </div>
           </div>
         </div>
