@@ -70,7 +70,7 @@ export function HeroSection() {
           <div className="relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl slick-border neon-glow">
               <img 
-                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                src="/volunteer-construction.png" 
                 alt="Volunteers building affordable housing together" 
                 className="w-full h-[600px] object-cover"
               />
